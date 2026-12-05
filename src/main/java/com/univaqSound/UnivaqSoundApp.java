@@ -1,6 +1,6 @@
-package com.example;
+package com.univaqSound;
 
-public class Main {
+public class UnivaqSoundApp {
 
     public static void main(String[] args) {
         System.out.println("Hello World");
