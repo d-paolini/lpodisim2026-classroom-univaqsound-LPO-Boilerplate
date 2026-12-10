@@ -1,4 +1,4 @@
-package com.example.domain;
+package com.univaqSound.domain;
 
 public enum GenereMusicale {
     ROCK("Rock"),

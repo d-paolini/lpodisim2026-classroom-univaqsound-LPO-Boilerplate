@@ -1,4 +1,4 @@
-package com.example.domain;
+package com.univaqSound.domain;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
