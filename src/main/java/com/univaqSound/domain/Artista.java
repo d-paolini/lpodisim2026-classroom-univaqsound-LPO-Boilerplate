@@ -1,8 +1,9 @@
-package com.example.domain;
+package com.univaqSound.domain;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public abstract class Artista implements Ricercabile {
 
@@ -87,4 +88,25 @@ public abstract class Artista implements Ricercabile {
     public String toString() {
         return nomeArte;
     }
+    // aggiungo un override del metodo equals perché
+    // mi serve nella classe RAMLibreriaServiceImpl
+    // nel metodo di aggiunta di un artista devo poterlo confrontare 
+    // il metodo contains() vedrebbe solamente se sono esattamente lo stesso oggetto 
+    @Override
+public boolean equals(Object obj) {
+    if (this == obj) {
+        return true;
+    }
+
+    if (!(obj instanceof Artista)) {
+        return false;
+    }
+
+    Artista altro = (Artista) obj;
+
+    return Objects.equals(nomeArte, altro.nomeArte)
+        && Objects.equals(biografia, altro.biografia)
+        && Objects.equals(genere, altro.genere)
+        && Objects.equals(album, altro.album);
+}
 }
