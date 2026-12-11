@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.univaqSound.controller.LibreriaController"
+      spacing="10.0">
+
+    <padding>
+        <Insets top="15.0" bottom="15.0" left="15.0" right="15.0"/>
+    </padding>
+
+    <Label text="Libreria musicale"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <TabPane fx:id="tabLibreria" VBox.vgrow="ALWAYS"
+             tabClosingPolicy="UNAVAILABLE">
+
+        <tabs>
+
+            <Tab fx:id="tabArtisti" text="Artisti">
+                <content>
+                    <ScrollPane fitToWidth="true">
+                        <content>
+                            <VBox spacing="10.0">
+
+                                <padding>
+                                    <Insets top="10.0" bottom="10.0"
+                                            left="10.0" right="10.0"/>
+                                </padding>
+
+                                <TableView fx:id="tabellaArtisti"
+                                           prefHeight="200.0">
+                                    <columns>
+                                        <TableColumn fx:id="colonnaNomeArte"
+                                                     text="Nome d'arte" prefWidth="230.0"/>
+                                        <TableColumn fx:id="colonnaGenereArtista"
+                                                     text="Genere" prefWidth="180.0"/>
+                                        <TableColumn fx:id="colonnaTipoArtista"
+                                                     text="Tipo" prefWidth="150.0"/>
+                                    </columns>
+                                </TableView>
+
+                                <Label text="Dati artista"/>
+
+                                <Label text="Tipo artista"/>
+                                <ComboBox fx:id="comboTipoArtista"
+                                          promptText="Seleziona tipo"/>
+
+                                <Label text="Nome d'arte"/>
+                                <TextField fx:id="campoNomeArte"/>
+
+                                <HBox spacing="10.0">
+                                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                        <Label text="Nome"/>
+                                        <TextField fx:id="campoNome"/>
+                                    </VBox>
+                                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                        <Label text="Cognome"/>
+                                        <TextField fx:id="campoCognome"/>
+                                    </VBox>
+                                </HBox>
+
+                                <Label text="Genere musicale"/>
+                                <ComboBox fx:id="comboGenereArtista"
+                                          promptText="Seleziona genere"/>
+
+                                <Label text="Biografia"/>
+                                <TextArea fx:id="campoBiografia"
+                                          prefRowCount="3" wrapText="true"/>
+
+                                <HBox spacing="10.0">
+                                    <Button text="Nuovo" onAction="#annullaForm"/>
+                                    <Button text="Modifica" onAction="#modificaArtista"/>
+                                    <Button text="Salva" onAction="#salvaDaForm"/>
+                                    <Button text="Annulla" onAction="#annullaForm"/>
+                                    <Button text="Elimina" onAction="#confermaEliminazione"/>
+                                </HBox>
+
+                                <Separator/>
+
+                                <Label text="Componenti del gruppo"/>
+
+                                <ListView fx:id="listaComponenti"
+                                          prefHeight="100.0"/>
+
+                                <HBox spacing="10.0">
+                                    <ComboBox fx:id="comboComponente"
+                                              promptText="Seleziona componente"/>
+
+                                    <Button text="Aggiungi"
+                                            onAction="#aggiungiComponenteGruppo"/>
+
+                                    <Button text="Rimuovi"
+                                            onAction="#rimuoviComponenteGruppo"/>
+                                </HBox>
+
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </content>
+            </Tab>
+
+            <Tab fx:id="tabAlbum" text="Album">
+                <content>
+                    <ScrollPane fitToWidth="true">
+                        <content>
+                            <VBox spacing="10.0">
+
+                                <padding>
+                                    <Insets top="10.0" bottom="10.0"
+                                            left="10.0" right="10.0"/>
+                                </padding>
+
+                                <TableView fx:id="tabellaAlbum"
+                                           prefHeight="250.0">
+                                    <columns>
+                                        <TableColumn fx:id="colonnaTitoloAlbum"
+                                                     text="Titolo" prefWidth="220.0"/>
+                                        <TableColumn fx:id="colonnaAnno"
+                                                     text="Anno" prefWidth="100.0"/>
+                                        <TableColumn fx:id="colonnaGenereAlbum"
+                                                     text="Genere" prefWidth="150.0"/>
+                                        <TableColumn fx:id="colonnaArtistaAlbum"
+                                                     text="Artista" prefWidth="200.0"/>
+                                    </columns>
+                                </TableView>
+
+                                <Label text="Dati album"/>
+
+                                <Label text="Per inserire un album, seleziona prima un artista."/>
+
+                                <Label text="Titolo"/>
+                                <TextField fx:id="campoTitoloAlbum"/>
+
+                                <Label text="Anno di pubblicazione"/>
+                                <TextField fx:id="campoAnnoPubblicazione"/>
+
+                                <Label text="Genere musicale"/>
+                                <ComboBox fx:id="comboGenereAlbum"
+                                          promptText="Seleziona genere"/>
+
+                                <Label text="Copertina"/>
+                                <TextField fx:id="campoCopertina"
+                                           promptText="Percorso della copertina"/>
+
+                                <HBox spacing="10.0">
+                                    <Button text="Nuovo" onAction="#annullaForm"/>
+                                    <Button text="Modifica" onAction="#modificaAlbum"/>
+                                    <Button text="Salva" onAction="#salvaDaForm"/>
+                                    <Button text="Annulla" onAction="#annullaForm"/>
+                                    <Button text="Elimina" onAction="#confermaEliminazione"/>
+                                </HBox>
+
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </content>
+            </Tab>
+
+            <Tab fx:id="tabBrani" text="Brani">
+                <content>
+                    <ScrollPane fitToWidth="true">
+                        <content>
+                            <VBox spacing="10.0">
+
+                                <padding>
+                                    <Insets top="10.0" bottom="10.0"
+                                            left="10.0" right="10.0"/>
+                                </padding>
+
+                                <TableView fx:id="tabellaBrani"
+                                           prefHeight="250.0">
+                                    <columns>
+                                        <TableColumn fx:id="colonnaTitoloBrano"
+                                                     text="Titolo" prefWidth="220.0"/>
+                                        <TableColumn fx:id="colonnaDurata"
+                                                     text="Durata (s)" prefWidth="120.0"/>
+                                        <TableColumn fx:id="colonnaGenereBrano"
+                                                     text="Genere" prefWidth="150.0"/>
+                                        <TableColumn fx:id="colonnaAlbumBrano"
+                                                     text="Album" prefWidth="200.0"/>
+                                    </columns>
+                                </TableView>
+
+                                <Label text="Dati brano"/>
+
+                                <Label text="Per inserire un brano, seleziona prima un album."/>
+
+                                <Label text="Titolo"/>
+                                <TextField fx:id="campoTitoloBrano"/>
+
+                                <Label text="Durata in secondi"/>
+                                <TextField fx:id="campoDurataSecondi"/>
+
+                                <Label text="Genere musicale"/>
+                                <ComboBox fx:id="comboGenereBrano"
+                                          promptText="Seleziona genere"/>
+
+                                <Label text="Testo della canzone"/>
+                                <TextArea fx:id="campoTesto"
+                                          prefRowCount="4" wrapText="true"/>
+
+                                <HBox spacing="10.0">
+                                    <Button text="Nuovo" onAction="#annullaForm"/>
+                                    <Button text="Modifica" onAction="#modificaBrano"/>
+                                    <Button text="Salva" onAction="#salvaDaForm"/>
+                                    <Button text="Annulla" onAction="#annullaForm"/>
+                                    <Button text="Elimina" onAction="#confermaEliminazione"/>
+                                </HBox>
+
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </content>
+            </Tab>
+
+        </tabs>
+
+    </TabPane>
+
+   <Label fx:id="labelErrore" wrapText="true"/>
+
+</VBox>

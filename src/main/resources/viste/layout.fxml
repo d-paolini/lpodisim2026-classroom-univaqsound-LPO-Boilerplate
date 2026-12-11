@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="750.0" prefWidth="1100.0"
+            xmlns="http://javafx.com/javafx/22"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.univaqSound.controller.LayoutController"
+            stylesheets="@../css/style.css">
+
+    <left>
+        <VBox fx:id="menuBar" prefWidth="180.0" spacing="10.0">
+            <padding>
+                <Insets bottom="15.0" left="15.0"
+                        right="15.0" top="15.0" />
+            </padding>
+        </VBox>
+    </left>
+
+    <bottom>
+        <Label fx:id="labelMessaggio"
+               BorderPane.alignment="CENTER" />
+    </bottom>
+
+</BorderPane>

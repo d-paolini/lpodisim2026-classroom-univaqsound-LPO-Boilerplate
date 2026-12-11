@@ -213,6 +213,7 @@ public class LibreriaController implements Initializable, DataInitializable<Obje
         try {
             tabellaArtisti.setItems(FXCollections.observableArrayList(
                     libreriaService.trovaTuttiArtisti()));
+                    tabellaArtisti.refresh();
         } catch (BusinessException e) {
             mostraErrore(e.getMessage());
         }
@@ -235,6 +236,8 @@ public class LibreriaController implements Initializable, DataInitializable<Obje
         } catch (BusinessException e) {
             mostraErrore(e.getMessage());
         }
+                    tabellaAlbum.refresh();
+
     }
 
     /**
@@ -253,7 +256,9 @@ public class LibreriaController implements Initializable, DataInitializable<Obje
             tabellaBrani.setItems(FXCollections.observableArrayList(elenco));
         } catch (BusinessException e) {
             mostraErrore(e.getMessage());
+           
         }
+         tabellaBrani.refresh();
     }
 
     /**
