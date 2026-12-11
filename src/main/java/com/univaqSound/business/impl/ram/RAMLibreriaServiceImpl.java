@@ -615,9 +615,9 @@ public class RAMLibreriaServiceImpl implements LibreriaService {
         int posizione = gruppo.getComponenti().indexOf(componente);
         ////////////////minnnchiiaaa importante picciotto :"Nel dominio,
         //  rimuoviComponente() usa List.remove(), che rimuove il primo elemento 
-        // uguale secondo equals(). Con l’`equals()` che ti avevo proposto, 
+        // uguale secondo equals(). Con l’`equals()` 
         // due componenti distinti potrebbero diventare uguali dopo una modifica dei loro dati o album.
-        //Per questo verifichiamo che il primo componente uguale trovato sia proprio l’istanza selezionata. Se è un altro oggetto, blocchiamo l’operazione invece di rimuovere quello sbagliato. È una salvaguardia da discutere con Cancelli, insieme alla regola di uguaglianza."
+        //Per questo verifichiamo che il primo componente uguale trovato sia proprio l’istanza selezionata. Se è un altro oggetto, blocchiamo l’operazione invece di rimuovere quello sbagliato."
 
         if (posizione == -1) {
             throw new BusinessException(
