@@ -12,7 +12,7 @@ public class Album implements Ricercabile {
     private GenereMusicale genere;
     private String copertina;
     private Artista artista;
-    private List<Brano> brani;
+    private final  List<Brano> brani; //final per correttezza ( studiando la teoria mi sono accorto che per le composizioni sarebbe meglio utilizzare l attributo final il conteniuto puo cambiare ma il riferimento no , ed è proprio cio che vogliamo noi)
 
     public Album() {
         this.brani = new ArrayList<>();
