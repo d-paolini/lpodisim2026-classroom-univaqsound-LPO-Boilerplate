@@ -10,7 +10,7 @@ public abstract class Artista implements Ricercabile {
     private String nomeArte;
     private String biografia;
     private GenereMusicale genere;
-    private List<Album> album;
+    private final List<Album> album; // piu corretto per la composizione  dichiarando la variabile final andiamo a proteggerla dalle modifiche del riferimento mentre ovviamente il contenuto puo essere omdificato 
 
     protected Artista() {
         this.album = new ArrayList<>();
