@@ -11,17 +11,38 @@ public class Playlist implements Riproducibile {
     private final List<Brano> brani = new ArrayList<>();
 
     public Playlist(String nome, String descrizione, LocalDate dataCreazione) {
-        this.nome = nome;
-        this.descrizione = descrizione;
+        // passo dai setter cosi' il nome viene controllato anche qui
+        setNome(nome);
+        setDescrizione(descrizione);
+        if (dataCreazione == null) {
+            throw new IllegalArgumentException("La data di creazione è obbligatoria.");
+        }
         this.dataCreazione = dataCreazione;
+    }
+
+    // secondo costruttore che serve a non dover passare ogni volta la data di creazione. Quando l'utente crea una playlist dal form
+    public Playlist(String nome, String descrizione) {
+        this(nome, descrizione, LocalDate.now());
     }
 
     public String getNome() {
         return nome;
     }
 
+    public void setNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Il nome della playlist non può essere vuoto.");
+        }
+        this.nome = nome.trim();
+    }
+
     public String getDescrizione() {
         return descrizione;
+    }
+
+    // la descrizione si puo' lasciare vuota
+    public void setDescrizione(String descrizione) {
+        this.descrizione = (descrizione == null) ? "" : descrizione.trim();
     }
 
     public LocalDate getDataCreazione() {
@@ -58,5 +79,11 @@ public class Playlist implements Riproducibile {
             totale += brano.getDurataSecondi();
         }
         return totale;
+    }
+
+    // serve per far vedere il nome nelle ComboBox
+    @Override
+    public String toString() {
+        return nome;
     }
 }

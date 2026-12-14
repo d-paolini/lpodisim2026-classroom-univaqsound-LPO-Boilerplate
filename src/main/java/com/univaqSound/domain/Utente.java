@@ -15,9 +15,24 @@ public class Utente {
     public Utente(String nome, String cognome,
                   String email, LocalDate dataNascita) {
 
-        this.nome = nome;
-        this.cognome = cognome;
-        this.email = email;
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Il nome non può essere vuoto.");
+        }
+        if (cognome == null || cognome.isBlank()) {
+            throw new IllegalArgumentException("Il cognome non può essere vuoto.");
+        }
+        // controllo semplice: qualcosa@qualcosa.qualcosa, senza spazi
+        if (email == null || !email.trim().matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
+            throw new IllegalArgumentException("L'email non ha un formato valido.");
+        }
+        if (dataNascita == null || dataNascita.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("La data di nascita non è valida.");
+        }
+
+
+        this.nome = nome.trim();
+        this.cognome = cognome.trim();
+        this.email = email.trim();
         this.dataNascita = dataNascita;
 
         this.preferenze = new HashSet<>();
