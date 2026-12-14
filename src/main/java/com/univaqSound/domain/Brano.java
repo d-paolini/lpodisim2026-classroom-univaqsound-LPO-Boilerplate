@@ -1,6 +1,6 @@
 package com.univaqSound.domain;
-
-public class Brano implements Ricercabile {
+import java.util.*;
+public class Brano implements Ricercabile, Riproducibile {
 
     private String titolo;
     private int durataSecondi;
@@ -29,18 +29,31 @@ public class Brano implements Ricercabile {
         }
     }
 
-    @Override
+     @Override
     public boolean corrisponde(String testoRicerca) {
         if (testoRicerca == null || testoRicerca.isBlank()) {
             return true;
         }
-        String query = testoRicerca.trim().toLowerCase();
-        return titolo != null && titolo.toLowerCase().contains(query);
+         if (titolo == null) {
+        return false;
+        }
+        String ricerca = testoRicerca.trim().toLowerCase();
+            return titolo.toLowerCase().contains(ricerca);
     }
+     @Override
+        public List<Brano> getBrani() {
+            List<Brano> brani = new ArrayList<>();
+            brani.add(this);
+            return brani;
+        }
 
-    public String getTitolo() {
-        return titolo;
-    }
+    @Override
+        public int getDurataTotale() {
+            return getDurataSecondi();
+        }
+            public String getTitolo() {
+                return titolo;
+            }
 
     public void setTitolo(String titolo) {
         if (titolo == null || titolo.isBlank()) {
@@ -65,7 +78,11 @@ public class Brano implements Ricercabile {
     }
 
     public void setTesto(String testo) {
-        this.testo = (testo == null || testo.isBlank()) ? null : testo.trim();
+          if (testo == null || testo.isBlank()) {
+        this.testo = null;
+    } else {
+        this.testo = testo.trim();
+    }
     }
 
     public GenereMusicale getGenere() {
