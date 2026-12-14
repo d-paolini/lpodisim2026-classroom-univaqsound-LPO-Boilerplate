@@ -1,11 +1,12 @@
 package com.univaqSound.business.impl.ram;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import com.univaqSound.business.BusinessException;
-import com.univaqSound.business.Filtri;
 import com.univaqSound.business.LibreriaService;
 import com.univaqSound.business.RicercaService;
 import com.univaqSound.domain.Album;
@@ -25,71 +26,73 @@ public class RAMRicercaServiceImpl implements RicercaService {
     }
 
     @Override
+    public List<Artista> cercaArtisti(String testo) throws BusinessException {
+        return libreriaService.trovaTuttiArtisti().stream()
+                .filter(artista -> artista.corrisponde(testo))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Album> cercaAlbum(String testo) throws BusinessException {
+        return libreriaService.trovaTuttiAlbum().stream()
+                .filter(album -> album.corrisponde(testo))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Brano> cercaBrani(String testo, Predicate<Brano> filtro) throws BusinessException {
+        Predicate<Brano> filtroEffettivo = (filtro != null) ? filtro : b -> true;
+
+        return libreriaService.trovaTuttiBrani().stream()
+                .filter(brano -> corrispondeBranoEsteso(brano, testo))
+                .filter(filtroEffettivo)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Brano> ordinaBrani(List<Brano> brani, Comparator<Brano> criterio) throws BusinessException {
+        if (brani == null) {
+            throw new BusinessException("La lista dei brani da ordinare non può essere null.");
+        }
+        List<Brano> copia = new ArrayList<>(brani);
+        if (criterio != null) {
+            copia.sort(criterio);
+        }
+        return copia;
+    }
+
+    @Override
     public List<Ricercabile> cercaTutto(String testo) throws BusinessException {
         List<Ricercabile> risultati = new ArrayList<>();
-
-        for (Artista artista : libreriaService.trovaTuttiArtisti()) {
-            if (artista.corrisponde(testo)) {
-                risultati.add(artista);
-            }
-        }
-
-        for (Album album : libreriaService.trovaTuttiAlbum()) {
-            if (album.corrisponde(testo)) {
-                risultati.add(album);
-            }
-        }
-
-        for (Brano brano : libreriaService.trovaTuttiBrani()) {
-            if (brano.corrisponde(testo)) {
-                risultati.add(brano);
-            }
-        }
-
+        risultati.addAll(cercaArtisti(testo));
+        risultati.addAll(cercaAlbum(testo));
+        risultati.addAll(cercaBrani(testo, b -> true));
         return risultati;
     }
 
-    @Override
-    public List<Brano> cercaBrani(Filtri filtri) throws BusinessException {
-        List<Brano> tuttiBrani = libreriaService.trovaTuttiBrani();
-        if (filtri == null) {
-            return tuttiBrani;
+    private boolean corrispondeBranoEsteso(Brano brano, String testo) {
+        if (brano == null) {
+            return false;
+        }
+        if (testo == null || testo.isBlank()) {
+            return true;
         }
 
-        return tuttiBrani.stream()
-                .filter(b -> filtri.getTesto() == null || b.corrisponde(filtri.getTesto()))
-                .filter(b -> filtri.getGenere() == null || b.getGenere() == filtri.getGenere())
-                .filter(b -> filtri.getDurataMassimaSecondi() == null
-                        || b.getDurataSecondi() <= filtri.getDurataMassimaSecondi())
-                .filter(b -> filtri.getAnno() == null
-                        || (b.getAlbum() != null && b.getAlbum().getAnnoPubblicazione() == filtri.getAnno()))
-                .collect(Collectors.toList());
-    }
+        String query = testo.trim().toLowerCase();
 
-    @Override
-    public List<Album> cercaAlbum(Filtri filtri) throws BusinessException {
-        List<Album> tuttiAlbum = libreriaService.trovaTuttiAlbum();
-        if (filtri == null) {
-            return tuttiAlbum;
-        }
+        boolean matchTitolo = brano.getTitolo() != null
+                && brano.getTitolo().toLowerCase().contains(query);
 
-        return tuttiAlbum.stream()
-                .filter(a -> filtri.getTesto() == null || a.corrisponde(filtri.getTesto()))
-                .filter(a -> filtri.getGenere() == null || a.getGenere() == filtri.getGenere())
-                .filter(a -> filtri.getAnno() == null || a.getAnnoPubblicazione() == filtri.getAnno())
-                .collect(Collectors.toList());
-    }
+        Album album = brano.getAlbum();
+        boolean matchAlbum = album != null
+                && album.getTitolo() != null
+                && album.getTitolo().toLowerCase().contains(query);
 
-    @Override
-    public List<Artista> cercaArtisti(Filtri filtri) throws BusinessException {
-        List<Artista> tuttiArtisti = libreriaService.trovaTuttiArtisti();
-        if (filtri == null) {
-            return tuttiArtisti;
-        }
+        Artista artista = (album != null) ? album.getArtista() : null;
+        boolean matchArtista = artista != null
+                && artista.getNomeArte() != null
+                && artista.getNomeArte().toLowerCase().contains(query);
 
-        return tuttiArtisti.stream()
-                .filter(a -> filtri.getTesto() == null || a.corrisponde(filtri.getTesto()))
-                .filter(a -> filtri.getGenere() == null || a.getGenere() == filtri.getGenere())
-                .collect(Collectors.toList());
+        return matchTitolo || matchAlbum || matchArtista;
     }
 }
