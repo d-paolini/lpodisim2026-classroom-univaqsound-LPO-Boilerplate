@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.univaqSound.controller.RicercaController">
+   <children>
+      <Label prefHeight="36.0" prefWidth="92.0" text="Ricerca">
+         <font>
+            <Font name="System Bold" size="26.0" />
+         </font>
+         <VBox.margin>
+            <Insets left="10.0" top="5.0" />
+         </VBox.margin>
+      </Label>
+      <HBox prefHeight="54.0" prefWidth="524.0">
+         <children>
+            <TextField fx:id="campoRicerca" onAction="#cerca" prefHeight="25.0" prefWidth="283.0" promptText="Cerca artista, album o brano...">
+               <HBox.margin>
+                  <Insets left="45.0" top="15.0" />
+               </HBox.margin>
+            </TextField>
+            <ComboBox fx:id="comboGenere" prefWidth="150.0" promptText="Genere">
+               <HBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </HBox.margin>
+            </ComboBox>
+         </children>
+      </HBox>
+      <HBox prefHeight="49.0" prefWidth="524.0">
+         <children>
+            <Label text="Anno da">
+               <HBox.margin>
+                  <Insets left="20.0" top="20.0" />
+               </HBox.margin>
+            </Label>
+            <TextField fx:id="campoAnnoDa" prefHeight="25.0" prefWidth="65.0">
+               <HBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </HBox.margin>
+            </TextField>
+            <Label text="a">
+               <HBox.margin>
+                  <Insets left="10.0" top="20.0" />
+               </HBox.margin>
+            </Label>
+            <TextField fx:id="campoAnnoA" prefHeight="25.0" prefWidth="65.0">
+               <HBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </HBox.margin>
+            </TextField>
+            <Label prefHeight="18.0" prefWidth="109.0" text="Durata max (sec)">
+               <HBox.margin>
+                  <Insets left="30.0" top="20.0" />
+               </HBox.margin>
+            </Label>
+            <TextField fx:id="campoDurataMax" prefHeight="25.0" prefWidth="74.0">
+               <HBox.margin>
+                  <Insets top="10.0" />
+               </HBox.margin>
+            </TextField>
+         </children>
+      </HBox>
+      <HBox prefHeight="47.0" prefWidth="524.0">
+         <children>
+            <ComboBox fx:id="comboFiltroRapido" prefWidth="150.0" promptText="Filtro rapido">
+               <HBox.margin>
+                  <Insets left="20.0" top="10.0" />
+               </HBox.margin>
+            </ComboBox>
+            <ComboBox fx:id="comboOrdinamento" onAction="#ordinaRisultati" prefWidth="150.0" promptText="Ordina per">
+               <HBox.margin>
+                  <Insets left="20.0" top="10.0" />
+               </HBox.margin>
+            </ComboBox>
+            <Button mnemonicParsing="false" onAction="#cerca" text="Cerca">
+               <HBox.margin>
+                  <Insets left="20.0" top="5.0" />
+               </HBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#azzeraFiltri" text="Azzera">
+               <HBox.margin>
+                  <Insets left="20.0" top="5.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+      </HBox>
+      <Label fx:id="labelNumeroRisultati" prefHeight="27.0" prefWidth="153.0">
+         <VBox.margin>
+            <Insets left="10.0" />
+         </VBox.margin>
+      </Label>
+      <TableView fx:id="tabellaRisultati" prefHeight="280.0" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="colonnaTitoloRisultato" prefWidth="75.0" text="Titolo" />
+                <TableColumn fx:id="colonnaArtistaRisultato" prefWidth="106.00000762939453" text="Artista" />
+                  <TableColumn fx:id="colonnaAlbumRisultato" prefWidth="110.66667175292969" text="Album" />
+                  <TableColumn fx:id="colonnaAnnoRisultato" prefWidth="64.66668701171875" text="Anno" />
+                  <TableColumn fx:id="colonnaGenereRisultato" prefWidth="99.3333740234375" text="Genere" />
+                  <TableColumn fx:id="colonnaDurataRisultato" prefWidth="82.00009155273438" text="Durata" />
+              </columns>
+         <VBox.margin>
+            <Insets left="10.0" right="10.0" />
+         </VBox.margin>
+      </TableView>
+      <HBox prefHeight="73.0" prefWidth="536.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#riproduciSelezione" prefHeight="31.0" prefWidth="155.0" text="Riproduci">
+               <HBox.margin>
+                  <Insets left="20.0" top="25.0" />
+               </HBox.margin>
+            </Button>
+            <ComboBox fx:id="comboPlaylist" prefHeight="29.0" prefWidth="171.0" promptText="Playlist">
+               <HBox.margin>
+                  <Insets left="30.0" top="29.0" />
+               </HBox.margin>
+            </ComboBox>
+            <Button mnemonicParsing="false" onAction="#aggiungiAPlaylist" prefHeight="31.0" prefWidth="159.0" text="Aggiungi a playlist">
+               <HBox.margin>
+                  <Insets left="25.0" right="20.0" top="25.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+      </HBox>
+      <Label fx:id="labelErrore" prefHeight="18.0" prefWidth="520.0" textFill="RED">
+         <VBox.margin>
+            <Insets left="10.0" />
+         </VBox.margin>
+      </Label>
+   </children>
+</VBox>
