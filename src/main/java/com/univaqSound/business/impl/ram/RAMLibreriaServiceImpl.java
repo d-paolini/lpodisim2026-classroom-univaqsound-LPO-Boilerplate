@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-
+import com.univaqSound.business.BranoNonTrovatoException;
 import com.univaqSound.business.BusinessException;
 import com.univaqSound.business.DuplicatoException;
 import com.univaqSound.business.LibreriaService;
@@ -13,9 +13,11 @@ import com.univaqSound.domain.Album;
 import com.univaqSound.domain.Artista;
 import com.univaqSound.domain.ArtistaGruppo;
 import com.univaqSound.domain.Brano;
-import com.univaqSound.business.BranoNonTrovatoException;
 import com.univaqSound.domain.GenereMusicale;
+import com.univaqSound.domain.Utente;
 public class RAMLibreriaServiceImpl implements LibreriaService {
+
+    private Utente utente;
 
     private List<Artista> artisti;
     private List<Album> album;
@@ -26,7 +28,19 @@ public class RAMLibreriaServiceImpl implements LibreriaService {
         this.album = new ArrayList<>();
         this.brani = new ArrayList<>();
     }
+   //// overloading del costruttore 
+    
+    public RAMLibreriaServiceImpl(Utente utente) {
+        this();
 
+        if (utente == null) {
+            throw new IllegalArgumentException("Utente obbligatorio");
+        }
+
+        this.utente = utente;
+    }
+
+    
     @Override
     public List<Artista> trovaTuttiArtisti() throws BusinessException {
         return new ArrayList<>(artisti);
@@ -42,6 +56,7 @@ public class RAMLibreriaServiceImpl implements LibreriaService {
         return new ArrayList<>(brani);
     }
 
+     
     ///////////////////////aggiungi artista 
     @Override
     public void aggiungiArtista(Artista a) throws BusinessException {
@@ -309,8 +324,22 @@ public class RAMLibreriaServiceImpl implements LibreriaService {
             );
         }
 
+               if (utente == null) {
+            throw new BusinessException("Utente non disponibile.");
+        }
+
+        boolean inUso = utente.getPlaylist().stream()
+            .anyMatch(playlist -> playlist.getBrani().stream()
+                .anyMatch(brano -> brano == b));
+
+        if (inUso) {
+            throw new BusinessException(
+                "Rimuovi il brano da tutte le playlist prima di eliminarlo dal catalogo."
+            );
+        } 
         b.setAlbum(null);
         brani.removeIf(branoPresente -> branoPresente == b);
+
     }
 
         @Override

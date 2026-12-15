@@ -29,15 +29,15 @@ public class LayoutController implements Initializable, DataInitializable<Object
     private List<MenuElement> menu;
 
     private ViewDispatcher dispatcher;
-
+    
     public LayoutController() {
         dispatcher = ViewDispatcher.getInstance();
 
-        // Sprint 1: solo la Libreria. Una voce verso un FXML che non esiste
-        // ancora farebbe chiudere l'applicazione, quindi le altre voci
-        // (Playlist, Ricerca, Statistiche) si aggiungono negli sprint successivi.
+        // Il secondo argomento è il nome del file FXML senza estensione.
         menu = new ArrayList<>();
         menu.add(new MenuElement("Libreria", "libreria"));
+        menu.add(new MenuElement("Playlist", "playlist"));
+        menu.add(new MenuElement("Ricerca", "ricerca"));
     }
 
     @Override
