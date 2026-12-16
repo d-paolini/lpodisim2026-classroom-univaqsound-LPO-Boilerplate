@@ -17,15 +17,12 @@ public final class Filtri {
     public static Map<String, Predicate<Brano>> disponibili() {
         Map<String, Predicate<Brano>> filtri = new LinkedHashMap<>();
 
-        FiltroBrano lunghi = brano -> brano.getDurataSecondi() > 360;
-        FiltroBrano conTesto = brano -> brano.getTesto() != null;
-        Predicate<Brano> haTesto = conTesto::filtra;
-
+        // ogni filtro e' una lambda: riceve un brano e dice se va tenuto
         filtri.put("Tutti", brano -> true);
         filtri.put("Brani brevi", piuCortoDi(180));
-        filtri.put("Brani lunghi", lunghi::filtra);
-        filtri.put("Con testo", haTesto);
-        filtri.put("Senza testo", haTesto.negate());
+        filtri.put("Brani lunghi", brano -> brano.getDurataSecondi() > 360);
+        filtri.put("Con testo", brano -> brano.getTesto() != null);
+        filtri.put("Senza testo", brano -> brano.getTesto() == null);
 
         return filtri;
     }
