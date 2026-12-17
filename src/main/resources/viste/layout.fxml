@@ -21,8 +21,10 @@
     </left>
 
     <bottom>
-        <Label fx:id="labelMessaggio"
-               BorderPane.alignment="CENTER" />
-    </bottom>
+    <VBox alignment="CENTER">
+        <Label fx:id="labelMessaggio"/>
+        <fx:include fx:id="player" source="player.fxml"/>
+    </VBox>
+</bottom>
 
 </BorderPane>

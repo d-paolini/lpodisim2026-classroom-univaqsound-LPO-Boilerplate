@@ -179,3 +179,101 @@
 .separator .line {
     -fx-border-color: #414141;
 }
+
+
+/* Player permanente */
+.player {
+    -fx-background-color: #181818;
+    -fx-border-color: #353535;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* Copertina e informazioni sul brano */
+.player .player-copertina {
+    -fx-background-color: #292929;
+    -fx-background-radius: 8px;
+}
+
+.player .player-titolo {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.player .player-artista,
+.player .player-album {
+    -fx-text-fill: #bdbdbd;
+}
+
+.player .player-stato {
+    -fx-font-size: 12px;
+    -fx-text-fill: #88dba6;
+}
+
+/* Comandi più compatti e stato dello shuffle */
+.player .button,
+.player .toggle-button {
+    -fx-padding: 7px 12px;
+    -fx-background-radius: 18px;
+}
+
+.player .toggle-button {
+    -fx-background-color: #292929;
+    -fx-text-fill: #eeeeee;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.player .toggle-button:hover {
+    -fx-background-color: #383838;
+}
+
+.player .toggle-button:selected {
+    -fx-background-color: #1db954;
+    -fx-text-fill: #080808;
+}
+
+.player .button:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: #292929;
+    -fx-text-fill: #a6a6a6;
+}
+
+/* Barra di avanzamento */
+.player .progress-bar {
+    -fx-pref-height: 8px;
+}
+
+.player .progress-bar > .track,
+.player .progress-bar > .bar {
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+}
+
+.player .progress-bar > .track {
+    -fx-background-color: #404040;
+}
+
+.player .progress-bar > .bar {
+    -fx-background-color: #1db954;
+    -fx-padding: 4px;
+}
+
+/* Coda di riproduzione */
+.player .titled-pane {
+    -fx-text-fill: #eeeeee;
+}
+
+.player .titled-pane > .title {
+    -fx-background-color: #252525;
+    -fx-background-insets: 0;
+}
+
+.player .titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: #bdbdbd;
+}
+
+.player .titled-pane > .content {
+    -fx-background-color: #181818;
+    -fx-border-color: #353535;
+}
