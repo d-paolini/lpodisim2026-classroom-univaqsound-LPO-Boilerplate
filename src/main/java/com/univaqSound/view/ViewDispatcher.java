@@ -42,6 +42,7 @@ public class ViewDispatcher {
 
             stage.setTitle("UnivaqSound");
             stage.setScene(scene);
+            stage.setMaximized(true);
             stage.show();
 
             renderView("libreria", null);
