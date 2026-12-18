@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.univaqSound.controller.RicercaController">
+<VBox xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.univaqSound.controller.RicercaController">
    <children>
       <Label prefHeight="36.0" prefWidth="92.0" text="Ricerca">
          <font>

@@ -7,6 +7,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/22"
       xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.univaqSound.controller.PlayerController"
       prefWidth="1100.0"
       spacing="10.0"
       styleClass="player">

@@ -14,7 +14,7 @@
 <?import javafx.scene.text.Font?>
 
 
-<VBox stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.univaqSound.controller.PlaylistController">
+<VBox  xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.univaqSound.controller.PlaylistController">
    <children>
       <Label text="Playlist">
          <font>

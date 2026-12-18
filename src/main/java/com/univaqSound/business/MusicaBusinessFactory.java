@@ -17,4 +17,6 @@ public abstract class MusicaBusinessFactory {
     public abstract PlaylistService getPlaylistService();
 
     public abstract RicercaService getRicercaService();
+    
+    public abstract PlayerService getPlayerService();
 }
