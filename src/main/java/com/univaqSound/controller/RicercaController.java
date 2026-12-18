@@ -10,6 +10,7 @@ import java.util.function.Predicate;
 import com.univaqSound.business.BusinessException;
 import com.univaqSound.business.Filtri;
 import com.univaqSound.business.MusicaBusinessFactory;
+import com.univaqSound.business.PlayerService;
 import com.univaqSound.business.PlaylistService;
 import com.univaqSound.business.RicercaService;
 import com.univaqSound.domain.Album;
@@ -55,6 +56,7 @@ public class RicercaController implements Initializable, DataInitializable<Objec
 
     private final RicercaService ricercaService;
     private final PlaylistService playlistService;
+    private final PlayerService playerService;
     private final Map<String, Predicate<Brano>> filtriRapidi = Filtri.disponibili();
     private final Map<String, Comparator<Brano>> ordinamenti = Filtri.ordinamenti();
 
@@ -62,6 +64,7 @@ public class RicercaController implements Initializable, DataInitializable<Objec
         MusicaBusinessFactory factory = MusicaBusinessFactory.getInstance();
         ricercaService = factory.getRicercaService();
         playlistService = factory.getPlaylistService();
+        playerService = factory.getPlayerService();
     }
 
     @Override
@@ -71,8 +74,9 @@ public class RicercaController implements Initializable, DataInitializable<Objec
         comboFiltroRapido.getItems().setAll(filtriRapidi.keySet());
         comboOrdinamento.getItems().setAll(ordinamenti.keySet());
     }
+
     // Il ViewDispatcher chiama questo metodo dopo il caricamento dell'FXML.
-// All'apertura mostriamo il catalogo e ricarichiamo le playlist disponibili.
+    // All'apertura mostriamo il catalogo e ricarichiamo le playlist disponibili.
     @Override
     public void initializeData(Object dati) {
         cerca();
@@ -211,8 +215,9 @@ public class RicercaController implements Initializable, DataInitializable<Objec
             labelErrore.setText("Seleziona un brano e una playlist.");
             return;
         }
-        try {// Passiamo al servizio la stessa istanza di Brano presente nel catalogo.
-        // Il servizio verifica che il brano possa essere aggiunto alla playlist.
+        try {
+            // Passiamo al servizio la stessa istanza di Brano presente nel catalogo.
+            // Il servizio verifica che il brano possa essere aggiunto alla playlist.
             playlistService.aggiungiBrano(playlist, brano);
             mostraAvviso("Brano aggiunto", "Il brano è stato aggiunto a " + playlist.getNome() + ".");
         } catch (BusinessException e) {
@@ -223,11 +228,22 @@ public class RicercaController implements Initializable, DataInitializable<Objec
     @FXML
     private void riproduciSelezione() {
         labelErrore.setText("");
-        if (tabellaRisultati.getSelectionModel().getSelectedItem() == null) {
+        Brano brano = tabellaRisultati.getSelectionModel().getSelectedItem();
+        if (brano == null) {
             labelErrore.setText("Seleziona un brano da riprodurre.");
             return;
         }
-        mostraAvviso("Riproduzione", "Il player sarà disponibile nello Sprint 3.");
+        try {
+            PlayerController player = LayoutController.getPlayerController();
+            if (player == null) {
+                labelErrore.setText("Player non disponibile.");
+                return;
+            }
+            playerService.avvia(brano);
+            player.avviaAggiornamento();
+        } catch (BusinessException e) {
+            labelErrore.setText(e.getMessage());
+        }
     }
 
     private void mostraAvviso(String titolo, String testo) {

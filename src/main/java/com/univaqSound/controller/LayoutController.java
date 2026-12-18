@@ -26,6 +26,11 @@ public class LayoutController implements Initializable, DataInitializable<Object
     @FXML
     private Label labelMessaggio;
 
+    @FXML
+    private PlayerController playerController;
+
+    private static LayoutController instance;
+
     private List<MenuElement> menu;
 
     private ViewDispatcher dispatcher;
@@ -42,6 +47,7 @@ public class LayoutController implements Initializable, DataInitializable<Object
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        instance = this;
         for (MenuElement elemento : menu) {
             menuBar.getChildren().add(creaPulsante(elemento));
         }
@@ -60,6 +66,13 @@ public class LayoutController implements Initializable, DataInitializable<Object
      */
     public void mostraMessaggio(String testo) {
         labelMessaggio.setText(testo);
+    }
+
+    public static PlayerController getPlayerController() {
+        if (instance == null) {
+            return null;
+        }
+        return instance.playerController;
     }
 
     private Button creaPulsante(MenuElement elemento) {

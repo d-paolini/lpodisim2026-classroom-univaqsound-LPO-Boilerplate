@@ -6,6 +6,7 @@ import java.util.ResourceBundle;
 import com.univaqSound.business.BusinessException;
 import com.univaqSound.business.LibreriaService;
 import com.univaqSound.business.MusicaBusinessFactory;
+import com.univaqSound.business.PlayerService;
 import com.univaqSound.business.PlaylistService;
 import com.univaqSound.domain.Album;
 import com.univaqSound.domain.Brano;
@@ -44,11 +45,13 @@ public class PlaylistController implements Initializable, DataInitializable<Obje
     @FXML private Label labelErrore;
 
     private final PlaylistService playlistService;
+    private final PlayerService playerService;
     private final LibreriaService libreriaService;
 
     public PlaylistController() {
         MusicaBusinessFactory factory = MusicaBusinessFactory.getInstance();
         playlistService = factory.getPlaylistService();
+        playerService = factory.getPlayerService();
         libreriaService = factory.getLibreriaService();
     }
 
@@ -259,9 +262,20 @@ public class PlaylistController implements Initializable, DataInitializable<Obje
 
     @FXML
     private void riproduciPlaylist() {
-        Alert avviso = new Alert(Alert.AlertType.INFORMATION);
-        avviso.setHeaderText("Riproduzione playlist");
-        avviso.setContentText("Il player sarà disponibile nello Sprint 3.");
-        avviso.showAndWait();
+        Playlist playlist = playlistSelezionata();
+        if (playlist == null) {
+            return;
+        }
+        try {
+            PlayerController player = LayoutController.getPlayerController();
+            if (player == null) {
+                labelErrore.setText("Player non disponibile.");
+                return;
+            }
+            playerService.avvia(playlist);
+            player.avviaAggiornamento();
+        } catch (BusinessException e) {
+            labelErrore.setText(e.getMessage());
+        }
     }
 }
