@@ -1,0 +1,5 @@
+5
+1;Bohemian Rhapsody;354;ROCK;;1
+2;Love of My Life;219;ROCK;;1
+3;So What;562;JAZZ;;2
+4;Blue in Green;337;JAZZ;;2

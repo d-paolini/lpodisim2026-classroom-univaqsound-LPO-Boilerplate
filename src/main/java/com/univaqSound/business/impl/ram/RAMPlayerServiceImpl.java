@@ -1,11 +1,14 @@
 package com.univaqSound.business.impl.ram;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+import com.univaqSound.business.AppLogger;
 import com.univaqSound.business.BusinessException;
 import com.univaqSound.business.PlayerService;
 import com.univaqSound.business.PlaylistVuotaException;
+import com.univaqSound.business.StatisticheService;
 
 import com.univaqSound.domain.Brano;
 import com.univaqSound.domain.CodaRiproduzione;
@@ -19,6 +22,38 @@ public class RAMPlayerServiceImpl implements PlayerService {
     private StatoPlayer stato = StatoPlayer.FERMO;
     private int posizioneSecondi = 0;
 
+    // per la cronologia degli ascolti aggiunto nello sprint 4
+    private StatisticheService statisticheService;
+    private int secondiAscoltati = 0;          // secondi davvero ascoltati del brano corrente (la pausa non conta)
+    private LocalDateTime inizioSessione;      // quando è iniziato l'ascolto del brano corrente
+
+    public RAMPlayerServiceImpl(StatisticheService statisticheService) {
+        this.statisticheService = statisticheService;
+    }
+
+    // Chiamato ogni volta che si lascia il brano corrente (fine, avanti, indietro, stop, nuova coda).
+    // Registra l'ascolto se è durato almeno un secondo.
+    // Non lancia subito l'errore di salvataggio: lo restituisce, così chi lo chiama
+    // prima finisce di cambiare brano/stato e poi lo lancia (il player resta coerente).
+    private BusinessException chiudiAscolto() {
+        Brano corrente = coda.getBranoCorrente();
+        int secondi = secondiAscoltati;
+        LocalDateTime inizio = inizioSessione;
+
+        secondiAscoltati = 0;
+        inizioSessione = null;
+
+        if (corrente == null || secondi <= 0 || statisticheService == null) {
+            return null;
+        }
+        try {
+            statisticheService.registraAscolto(corrente, inizio, secondi);
+            return null;
+        } catch (BusinessException e) {
+            AppLogger.getInstance().errore("Ascolto non registrato", e);
+            return e;
+        }
+    }
 
     @Override
     public void avvia(Riproducibile r) throws BusinessException {
@@ -31,9 +66,16 @@ public class RAMPlayerServiceImpl implements PlayerService {
             throw new PlaylistVuotaException("La playlist è vuota");
         }
 
+        BusinessException errore = chiudiAscolto(); // si stava ascoltando qualcos'altro
+
         coda.carica(r);
         posizioneSecondi = 0;
         stato = StatoPlayer.IN_RIPRODUZIONE;
+        AppLogger.getInstance().info("Avviata riproduzione: " + coda.getBranoCorrente());
+
+        if (errore != null) {
+            throw errore;
+        }
     }
 
 
@@ -62,8 +104,13 @@ public class RAMPlayerServiceImpl implements PlayerService {
     @Override
     public void stop() throws BusinessException {
 
+        BusinessException errore = chiudiAscolto();
         stato = StatoPlayer.FERMO;
         posizioneSecondi = 0;
+
+        if (errore != null) {
+            throw errore;
+        }
     }
 
 
@@ -74,6 +121,8 @@ public class RAMPlayerServiceImpl implements PlayerService {
             throw new BusinessException("Nessun brano disponibile");
         }
 
+        BusinessException errore = chiudiAscolto();
+
         Brano prossimo = coda.successivo();
 
         posizioneSecondi = 0;
@@ -82,6 +131,10 @@ public class RAMPlayerServiceImpl implements PlayerService {
             stato = StatoPlayer.FERMO;
         } else {
             stato = StatoPlayer.IN_RIPRODUZIONE;
+        }
+
+        if (errore != null) {
+            throw errore;
         }
     }
 
@@ -93,12 +146,18 @@ public class RAMPlayerServiceImpl implements PlayerService {
             throw new BusinessException("Nessun brano disponibile");
         }
 
+        BusinessException errore = chiudiAscolto();
+
         Brano precedente = coda.precedente();
 
         posizioneSecondi = 0;
 
         if (precedente != null) {
             stato = StatoPlayer.IN_RIPRODUZIONE;
+        }
+
+        if (errore != null) {
+            throw errore;
         }
     }
 
@@ -114,6 +173,8 @@ public class RAMPlayerServiceImpl implements PlayerService {
             return;
         }
 
+        BusinessException errore = null;
+
         while (secondi > 0 &&
                stato == StatoPlayer.IN_RIPRODUZIONE) {
 
@@ -128,7 +189,17 @@ public class RAMPlayerServiceImpl implements PlayerService {
             posizioneSecondi++;
             secondi--;
 
+            secondiAscoltati++;
+            if (secondiAscoltati == 1) {
+                inizioSessione = LocalDateTime.now();
+            }
+
             if (posizioneSecondi >= durata) {
+
+                BusinessException erroreAscolto = chiudiAscolto(); // fine naturale del brano
+                if (erroreAscolto != null) {
+                    errore = erroreAscolto;
+                }
 
                 Brano prossimo = coda.fineBrano();
 
@@ -138,6 +209,10 @@ public class RAMPlayerServiceImpl implements PlayerService {
                     stato = StatoPlayer.FERMO;
                 }
             }
+        }
+
+        if (errore != null) {
+            throw errore;
         }
     }
 

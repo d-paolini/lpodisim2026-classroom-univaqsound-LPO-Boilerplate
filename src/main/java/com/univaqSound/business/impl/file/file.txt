@@ -1,1 +1,0 @@
-eliminate questo txt dopo aver messo almento una classe nella cartella altrimenti sparisce 

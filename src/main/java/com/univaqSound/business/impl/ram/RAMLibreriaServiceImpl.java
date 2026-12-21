@@ -23,6 +23,12 @@ public class RAMLibreriaServiceImpl implements LibreriaService {
     private List<Album> album;
     private List<Brano> brani;
 
+    // Sprint 4: prossimo id libero per ogni tipo (un id non viene mai riusato).
+    // protected: la versione File li legge e li salva nella prima riga dei file.
+    protected int prossimoIdArtista = 1;
+    protected int prossimoIdAlbum = 1;
+    protected int prossimoIdBrano = 1;
+
     public RAMLibreriaServiceImpl() {
         this.artisti = new ArrayList<>();
         this.album = new ArrayList<>();
@@ -78,6 +84,10 @@ public class RAMLibreriaServiceImpl implements LibreriaService {
         }
 
         artisti.add(a);
+        // id nuovo solo se non ce l'ha già (quelli letti dal file lo hanno)
+        if (a.getId() == 0) {
+            a.setId(prossimoIdArtista++);
+        }
     }
 
 
@@ -146,6 +156,9 @@ public class RAMLibreriaServiceImpl implements LibreriaService {
             }
 
             album.add(a);
+            if (a.getId() == 0) {
+                a.setId(prossimoIdAlbum++);
+            }
 
         } catch (BusinessException errore) {
             if (a.getArtista() != null) {
@@ -218,6 +231,9 @@ public class RAMLibreriaServiceImpl implements LibreriaService {
             }
 
             brani.add(b);
+            if (b.getId() == 0) {
+                b.setId(prossimoIdBrano++);
+            }
 
         } catch (BusinessException errore) {
             if (b.getAlbum() != null) {
@@ -337,6 +353,9 @@ public class RAMLibreriaServiceImpl implements LibreriaService {
                 "Rimuovi il brano da tutte le playlist prima di eliminarlo dal catalogo."
             );
         } 
+        // gli ascolti restano nella cronologia, ma senza il brano (deciso con il gruppo)
+        utente.getCronologia().scollegaBrano(b);
+
         b.setAlbum(null);
         brani.removeIf(branoPresente -> branoPresente == b);
 

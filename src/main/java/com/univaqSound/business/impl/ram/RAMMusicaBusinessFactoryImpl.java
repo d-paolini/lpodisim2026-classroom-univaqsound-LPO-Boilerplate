@@ -6,6 +6,7 @@ import com.univaqSound.business.LibreriaService;
 import com.univaqSound.business.MusicaBusinessFactory;
 import com.univaqSound.business.PlaylistService;
 import com.univaqSound.business.RicercaService;
+import com.univaqSound.business.StatisticheService;
 import com.univaqSound.domain.Utente;
 import com.univaqSound.business.PlayerService;
 public class RAMMusicaBusinessFactoryImpl extends MusicaBusinessFactory {
@@ -15,6 +16,7 @@ public class RAMMusicaBusinessFactoryImpl extends MusicaBusinessFactory {
     private final PlaylistService playlistService;
     private final RicercaService ricercaService;
     private final PlayerService playerService;
+    private final StatisticheService statisticheService;
 
    public RAMMusicaBusinessFactoryImpl() {
 
@@ -33,7 +35,10 @@ public class RAMMusicaBusinessFactoryImpl extends MusicaBusinessFactory {
 
     this.ricercaService = new RAMRicercaServiceImpl(this.libreriaService);
 
-    playerService = new RAMPlayerServiceImpl();
+    // le statistiche prima del player: il player le usa per registrare gli ascolti
+    this.statisticheService = new RAMStatisticheServiceImpl(this.utente, this.libreriaService);
+
+    playerService = new RAMPlayerServiceImpl(this.statisticheService);
 }
 
     @Override
@@ -55,5 +60,10 @@ public class RAMMusicaBusinessFactoryImpl extends MusicaBusinessFactory {
     public PlayerService getPlayerService() {
         return playerService;
 
+    }
+
+    @Override
+    public StatisticheService getStatisticheService() {
+        return statisticheService;
     }
 }
