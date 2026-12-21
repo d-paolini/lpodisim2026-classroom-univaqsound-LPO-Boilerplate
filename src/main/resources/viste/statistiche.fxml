@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/22"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.univaqSound.controller.StatisticheController"
+      spacing="10.0">
+    <padding>
+        <Insets top="10.0" right="15.0" bottom="10.0" left="15.0"/>
+    </padding>
+
+    <!-- Intestazione -->
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label styleClass="titolo-pagina" text="Statistiche e Cronologia">
+            <font>
+                <Font name="System Bold" size="26.0"/>
+            </font>
+        </Label>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnAggiorna" mnemonicParsing="false" text="Aggiorna"/>
+    </HBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <tabs>
+
+            <!-- Statistiche -->
+            <Tab text="Statistiche">
+                <content>
+                    <VBox spacing="12.0">
+                        <padding>
+                            <Insets top="12.0" right="5.0" bottom="5.0" left="5.0"/>
+                        </padding>
+
+                        <HBox alignment="CENTER_LEFT" spacing="15.0"
+                              styleClass="statistiche-riepilogo">
+                            <padding>
+                                <Insets top="12.0" right="16.0" bottom="12.0" left="16.0"/>
+                            </padding>
+                            <VBox spacing="2.0">
+                                <Label styleClass="statistiche-sottotitolo" text="Tempo totale di ascolto"/>
+                                <Label fx:id="labelTempoTotale" styleClass="statistiche-valore" text="0 secondi"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+                            <VBox spacing="6.0" HBox.hgrow="ALWAYS" prefWidth="320.0">
+                                <Label text="Top 10 brani">
+                                    <font>
+                                        <Font name="System Bold" size="15.0"/>
+                                    </font>
+                                </Label>
+                                <ListView fx:id="listaTopBrani" VBox.vgrow="ALWAYS">
+                                    <placeholder>
+                                        <Label text="Nessun dato disponibile"/>
+                                    </placeholder>
+                                </ListView>
+                            </VBox>
+
+                            <VBox spacing="6.0" HBox.hgrow="ALWAYS" prefWidth="320.0">
+                                <Label text="Top artisti">
+                                    <font>
+                                        <Font name="System Bold" size="15.0"/>
+                                    </font>
+                                </Label>
+                                <ListView fx:id="listaTopArtisti" VBox.vgrow="ALWAYS">
+                                    <placeholder>
+                                        <Label text="Nessun dato disponibile"/>
+                                    </placeholder>
+                                </ListView>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <!-- Cronologia -->
+            <Tab text="Cronologia">
+                <content>
+                    <VBox spacing="10.0">
+                        <padding>
+                            <Insets top="12.0" right="5.0" bottom="5.0" left="5.0"/>
+                        </padding>
+
+                        <Label styleClass="statistiche-sottotitolo" text="Elenco dei brani ascoltati in ordine cronologico."/>
+
+                        <ListView fx:id="listaCronologia" VBox.vgrow="ALWAYS">
+                            <placeholder>
+                                <Label text="Nessun ascolto registrato"/>
+                            </placeholder>
+                        </ListView>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <!-- Suggerimenti -->
+            <Tab text="Suggerimenti">
+                <content>
+                    <VBox spacing="10.0">
+                        <padding>
+                            <Insets top="12.0" right="5.0" bottom="5.0" left="5.0"/>
+                        </padding>
+
+                        <Label styleClass="statistiche-sottotitolo" text="Brani consigliati in base ai tuoi ascolti."/>
+
+                        <ListView fx:id="listaSuggerimenti" VBox.vgrow="ALWAYS">
+                            <placeholder>
+                                <Label text="Nessun suggerimento al momento"/>
+                            </placeholder>
+                        </ListView>
+                    </VBox>
+                </content>
+            </Tab>
+
+        </tabs>
+    </TabPane>
+
+    <!-- Messaggi di errore -->
+    <Label fx:id="labelErrore" textFill="RED" wrapText="true"/>
+</VBox>
