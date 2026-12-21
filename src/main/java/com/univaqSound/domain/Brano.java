@@ -1,7 +1,10 @@
 package com.univaqSound.domain;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 public class Brano implements Ricercabile, Riproducibile {
-
+        // Identificativo univoco assegnato dal servizio.
+    // Il valore 0 indica che l'ID deve ancora essere assegnato.
+    private int id = 0;
     private String titolo;
     private int durataSecondi;
     private String testo;
@@ -40,6 +43,30 @@ public class Brano implements Ricercabile, Riproducibile {
         String ricerca = testoRicerca.trim().toLowerCase();
             return titolo.toLowerCase().contains(ricerca);
     }
+        public int getId() {
+        return id;
+    }
+
+    // L'identificativo deve essere positivo e può essere
+    // assegnato una sola volta.
+    public void setId(int id) {
+
+        if (id <= 0) {
+            throw new IllegalArgumentException(
+                "L'identificativo deve essere positivo.");
+        }
+
+        if (this.id != 0) {
+            throw new IllegalStateException(
+                "L'identificativo è già stato assegnato.");
+        }
+
+        this.id = id;
+    }
+
+
+
+
      @Override
         public List<Brano> getBrani() {
             List<Brano> brani = new ArrayList<>();

@@ -1,7 +1,10 @@
 package com.univaqSound.domain;
 
 import java.time.LocalDate;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class Utente {
 
@@ -11,6 +14,7 @@ public class Utente {
     private LocalDate dataNascita;
     private final Set<GenereMusicale> preferenze;
     private final List<Playlist> playlist;
+    private final CronologiaAscolti cronologia;
 
     public Utente(String nome, String cognome,
                   String email, LocalDate dataNascita) {
@@ -27,6 +31,7 @@ public class Utente {
         }
         if (dataNascita == null || dataNascita.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La data di nascita non è valida.");
+
         }
 
 
@@ -37,6 +42,7 @@ public class Utente {
 
         this.preferenze = new HashSet<>();
         this.playlist = new ArrayList<>();
+        this.cronologia = new CronologiaAscolti();
     }
 
     public String getNome() {
@@ -89,5 +95,8 @@ public class Utente {
 
     public void rimuoviPlaylist(Playlist p) {
         playlist.remove(p);
+    }
+    public CronologiaAscolti getCronologia() {
+    return cronologia;
     }
 }

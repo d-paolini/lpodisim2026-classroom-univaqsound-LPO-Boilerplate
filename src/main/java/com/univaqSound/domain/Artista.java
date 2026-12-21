@@ -6,7 +6,9 @@ import java.util.List;
 import java.util.Objects;
 
 public abstract class Artista implements Ricercabile {
-
+        // Identificativo univoco assegnato dal servizio.
+    // Il valore 0 indica che l'ID deve ancora essere assegnato.
+    private int id = 0;
     private String nomeArte;
     private String biografia;
     private GenereMusicale genere;
@@ -53,6 +55,29 @@ public abstract class Artista implements Ricercabile {
         String query = testo.trim().toLowerCase();
         return nomeArte != null && nomeArte.toLowerCase().contains(query);
     }
+
+        public int getId() {
+        return id;
+    }
+
+    // L'identificativo deve essere positivo e può essere
+    // assegnato una sola volta.
+    public void setId(int id) {
+
+        if (id <= 0) {
+            throw new IllegalArgumentException(
+                "L'identificativo deve essere positivo.");
+        }
+
+        if (this.id != 0) {
+            throw new IllegalStateException(
+                "L'identificativo è già stato assegnato.");
+        }
+
+        this.id = id;
+    }
+
+
 
     public String getNomeArte() {
         return nomeArte;

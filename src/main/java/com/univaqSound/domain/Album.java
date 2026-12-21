@@ -6,7 +6,9 @@ import java.util.Collections;
 import java.util.List;
 
 public class Album implements Ricercabile {
-
+    // Identificativo univoco assegnato dal servizio.
+// Il valore 0 indica che l'ID deve ancora essere assegnato.
+    private int id = 0;
     private String titolo;
     private int annoPubblicazione;
     private GenereMusicale genere;
@@ -50,14 +52,7 @@ public class Album implements Ricercabile {
             b.setAlbum(null);
         }
     }
-
-    public int getDurataTotale() {
-        return brani.stream()
-                .mapToInt(Brano::getDurataSecondi)
-                .sum();
-    }
-
-    @Override
+ @Override
     public boolean corrisponde(String testo) {
         if (testo == null || testo.isBlank()) {
             return true;
@@ -65,7 +60,37 @@ public class Album implements Ricercabile {
         String query = testo.trim().toLowerCase();
         return titolo != null && titolo.toLowerCase().contains(query);
     }
+    public int getId() {
+        return id;
+    }
 
+    // L'identificativo deve essere positivo e può essere
+    // assegnato una sola volta.
+    public void setId(int id) {
+
+        if (id <= 0) {
+            throw new IllegalArgumentException(
+                "L'identificativo deve essere positivo.");
+        }
+
+        if (this.id != 0) {
+            throw new IllegalStateException(
+                "L'identificativo è già stato assegnato.");
+        }
+
+        this.id = id;
+    }
+
+
+
+
+    public int getDurataTotale() {
+        return brani.stream()
+                .mapToInt(Brano::getDurataSecondi)
+                .sum();
+    }
+
+   
     public String getTitolo() {
         return titolo;
     }
