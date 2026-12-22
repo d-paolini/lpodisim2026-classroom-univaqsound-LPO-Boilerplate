@@ -43,6 +43,7 @@ public class LayoutController implements Initializable, DataInitializable<Object
         menu.add(new MenuElement("Libreria", "libreria"));
         menu.add(new MenuElement("Playlist", "playlist"));
         menu.add(new MenuElement("Ricerca", "ricerca"));
+        menu.add(new MenuElement("Statistiche", "statistiche"));
     }
 
     @Override

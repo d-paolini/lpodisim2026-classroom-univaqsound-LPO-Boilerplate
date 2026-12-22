@@ -1,4 +1,5 @@
-4
+5
 1;GRUPPO;Queen;Band rock inglese, nata a Londra nel 1970;ROCK;;
 2;SOLISTA;Freddie Mercury;Cantante dei Queen;ROCK;Farrokh;Bulsara
 3;SOLISTA;Miles Davis;Trombettista jazz statunitense;JAZZ;Miles;Davis
+4;GRUPPO;io;;POP;;
