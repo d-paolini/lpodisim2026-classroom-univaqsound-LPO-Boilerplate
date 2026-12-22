@@ -3,8 +3,21 @@ package com.univaqSound.business.impl.file;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
+import java.nio.file.Path;
+import static java.nio.file.StandardCopyOption.ATOMIC_MOVE;
+import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
+import com.univaqSound.business.AppLogger;
+import com.univaqSound.business.BusinessException;
+import com.univaqSound.business.LibreriaService;
+import com.univaqSound.business.PersistenzaException;
+import com.univaqSound.domain.Brano;
 
 // Metodi di aiuto per leggere i file, come nel progetto di esempio del prof.
 public class Utility {
@@ -48,4 +61,46 @@ public class Utility {
         }
         return testo.replace(SEPARATORE_COLONNA, ",").replace("\r\n", " ").replace("\n", " ").replace("\r", " ");
     }
+
+        static List<String> leggiRigheSenzaContatore(Path percorso) throws IOException {
+        try {
+            return Files.readAllLines(percorso);
+        } catch (NoSuchFileException e) {
+            return List.of(); // Primo avvio
+        }
+        }
+
+    static Map<Integer, Brano> indicizzaBrani(LibreriaService libreria)throws BusinessException {
+        
+        if (libreria instanceof FileLibreriaServiceImpl libreriaFile) {
+            libreriaFile.verificaCaricamento();
+        }
+
+        Map<Integer, Brano> braniPerId = new HashMap<>();
+        for (Brano brano : libreria.trovaTuttiBrani()) {
+            int id = brano.getId();
+            if (id <= 0 || braniPerId.putIfAbsent(id, brano) != null) {
+                throw new PersistenzaException("ID brano non valido o duplicato: " + id);
+            }
+        }
+        return braniPerId;
+    }
+
+    static void salvaRighe(Path percorso, List<String> righe) throws PersistenzaException {
+        Path destinazione = percorso.toAbsolutePath();
+        try {
+            Path temporaneo = Files.createTempFile(destinazione.getParent(), "univaqsound-", ".tmp");
+            try {
+                Files.write(temporaneo, righe);
+                Files.move(temporaneo, destinazione, REPLACE_EXISTING, ATOMIC_MOVE);
+            } finally {
+                Files.deleteIfExists(temporaneo);
+            }
+        } catch (IOException e) {
+            AppLogger.getInstance().errore("Salvataggio non riuscito: " + percorso, e);
+            throw new PersistenzaException("Modifica in RAM, salvataggio non riuscito: " + percorso, e);
+        }
+    }
+
+
 }
