@@ -2,18 +2,18 @@
 package com.univaqSound.business;
 
 import com.univaqSound.business.impl.file.FileMusicaBusinessFactoryImpl;
-import com.univaqSound.business.impl.ram.RAMMusicaBusinessFactoryImpl;
 
 public abstract class MusicaBusinessFactory {
 
-    // Come nel progetto del prof: per tornare ai dati in memoria basta cambiare questa riga.
-    // private static MusicaBusinessFactory instance = new RAMMusicaBusinessFactoryImpl();
-
-    private static MusicaBusinessFactory instance = new FileMusicaBusinessFactoryImpl();
-
-    public static MusicaBusinessFactory getInstance() {
-        return instance;
+private static MusicaBusinessFactory instance;
+//synchronized fa entrare un thread alla volta nel metodo, così due chiamate contemporanee non possono creare due factory.
+public static synchronized MusicaBusinessFactory getInstance() {
+    // Alla prima richiesta crea la factory. Le successive usano la stessa istanza.
+    if (instance == null) {
+        instance = new FileMusicaBusinessFactoryImpl();
     }
+    return instance;
+}
 
     public abstract LibreriaService getLibreriaService();
     

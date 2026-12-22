@@ -10,9 +10,7 @@ import com.univaqSound.business.PlaylistService;
 import com.univaqSound.business.RicercaService;
 import com.univaqSound.business.StatisticheService;
 import com.univaqSound.business.impl.ram.RAMPlayerServiceImpl;
-import com.univaqSound.business.impl.ram.RAMPlaylistServiceImpl;
 import com.univaqSound.business.impl.ram.RAMRicercaServiceImpl;
-import com.univaqSound.business.impl.ram.RAMStatisticheServiceImpl;
 import com.univaqSound.domain.Utente;
 
 // Factory con i dati su file (come FileMyUnivaqBusinessFactoryImpl del prof).
@@ -44,13 +42,12 @@ public class FileMusicaBusinessFactoryImpl extends MusicaBusinessFactory {
                 BRANI_FILE_NAME, COMPONENTI_FILE_NAME);
 
         // DA SOSTITUIRE con new FilePlaylistServiceImpl(...) quando c'è (Samuele)
-        playlistService = new RAMPlaylistServiceImpl(utente, libreriaService);
-
+       playlistService = new FilePlaylistServiceImpl(utente, libreriaService, PLAYLIST_FILE_NAME);
         // la ricerca non salva dati: si usa la versione RAM
         ricercaService = new RAMRicercaServiceImpl(libreriaService);
 
         // DA SOSTITUIRE con new FileStatisticheServiceImpl(...) quando c'è (Samuele)
-        statisticheService = new RAMStatisticheServiceImpl(utente, libreriaService);
+      statisticheService = new FileStatisticheServiceImpl(utente, libreriaService, CRONOLOGIA_FILE_NAME);
 
         // il player non salva dati: versione RAM, riceve le statistiche per registrare gli ascolti
         playerService = new RAMPlayerServiceImpl(statisticheService);

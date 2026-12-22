@@ -288,4 +288,10 @@ public class FileLibreriaServiceImpl extends RAMLibreriaServiceImpl {
         salva();
         AppLogger.getInstance().info("Rimosso " + componente.getNomeArte() + " dal gruppo " + gruppo.getNomeArte());
     }
+
+    void verificaCaricamento() throws PersistenzaException {
+    if (caricamentoFallito) {
+        throw new PersistenzaException("La libreria non è stata caricata correttamente.");
+    }
+}
 }
