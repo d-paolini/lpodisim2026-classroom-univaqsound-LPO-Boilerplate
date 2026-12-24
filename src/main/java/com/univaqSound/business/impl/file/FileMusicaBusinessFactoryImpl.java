@@ -41,13 +41,11 @@ public class FileMusicaBusinessFactoryImpl extends MusicaBusinessFactory {
         libreriaService = new FileLibreriaServiceImpl(utente, ARTISTI_FILE_NAME, ALBUM_FILE_NAME,
                 BRANI_FILE_NAME, COMPONENTI_FILE_NAME);
 
-        // DA SOSTITUIRE con new FilePlaylistServiceImpl(...) quando c'è (Samuele)
-       playlistService = new FilePlaylistServiceImpl(utente, libreriaService, PLAYLIST_FILE_NAME);
-        // la ricerca non salva dati: si usa la versione RAM
+        playlistService = new FilePlaylistServiceImpl(utente, libreriaService, PLAYLIST_FILE_NAME);
+        
         ricercaService = new RAMRicercaServiceImpl(libreriaService);
 
-        // DA SOSTITUIRE con new FileStatisticheServiceImpl(...) quando c'è (Samuele)
-      statisticheService = new FileStatisticheServiceImpl(utente, libreriaService, CRONOLOGIA_FILE_NAME);
+        statisticheService = new FileStatisticheServiceImpl(utente, libreriaService, CRONOLOGIA_FILE_NAME);
 
         // il player non salva dati: versione RAM, riceve le statistiche per registrare gli ascolti
         playerService = new RAMPlayerServiceImpl(statisticheService);
